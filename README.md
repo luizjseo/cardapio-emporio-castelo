@@ -1,6 +1,6 @@
 # Cardápio digital · Empório Castelo
 
-Site do cardápio: https://luizjseo.github.io/cardapio-emporio-castelo/
+Site do cardápio: https://cardapio.emporiocastelo.com.br/
 
 ## Como mudar produtos e preços
 
