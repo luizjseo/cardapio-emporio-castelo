@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardápio Empório Castelo</title>
+<meta name="claude:search" content="Cardápio digital do Empório Castelo. Mostra pizzas, tortas salgadas e doces, cortes nobres por quilo, sobremesas, barris de chopp e adega. O cliente navega pelas categorias, adiciona itens a um pedido, vê o total e envia o pedido pelo WhatsApp. Visual vinho e creme com o logo do castelo e ameias decorativas, como o cardápio impresso da casa.">
+<meta name="description" content="Cardápio digital do Empório Castelo: pizzas artesanais, tortas, cortes nobres, sobremesas, chopp e adega. Faça seu pedido pelo WhatsApp.">
+<link rel="icon" href="img/logo.jpg">
+<link rel="apple-touch-icon" href="img/logo.jpg">
+<meta name="theme-color" content="#3e010c">
+<!-- Prévia do link quando compartilhado no WhatsApp, Instagram etc. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cardápio · Empório Castelo">
+<meta property="og:description" content="Pizzas artesanais, tortas, cortes nobres, sobremesas, chopp e adega. Peça pelo WhatsApp.">
+<meta property="og:image" content="https://luizjseo.github.io/cardapio-emporio-castelo/img/logo.jpg">
+<meta property="og:url" content="https://luizjseo.github.io/cardapio-emporio-castelo/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CORES DA MARCA =====
+   light-dark(cor no tema claro, cor no tema escuro) */
+:root{
+  color-scheme:light dark;
+  --vinho:#6b1a28;          /* vinho da marca */
+  --vinho-fundo:#3e010c;    /* mesmo fundo do logo */
+  --creme:#f5ead8;          /* papel do cardápio */
+  --ouro:#d9b77e;           /* dourado dos detalhes */
+  --verde:#1f3a2d;          /* verde da adega */
+  --bg:light-dark(#f5ead8,#2a0610);
+  --ink:light-dark(#2b1015,#f5ead8);
+  --titulo:light-dark(#6b1a28,#d9b77e);
+  --suave:light-dark(#6e5a55,#cdb9a8);
+  --linha:light-dark(#dcc7ad,#5a1a26);
+  --card:light-dark(#fbf4e8,#3a0b16);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.05}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw)}
+
+/* Ameias do castelo: a "assinatura" visual, feita só com CSS */
+.ameias{height:18px;background:repeating-linear-gradient(90deg,var(--c,var(--vinho-fundo)) 0 22px,transparent 22px 40px)}
+
+/* ===== TOPO ===== */
+header{background:var(--vinho-fundo);color:var(--creme);text-align:center;padding:28px 16px 36px}
+header img{width:min(300px,62vw);aspect-ratio:1;border-radius:50%;display:block;margin:0 auto}
+header .sub{font-family:Cinzel,serif;letter-spacing:.3em;color:var(--ouro);margin:8px 0 6px;font-size:18px}
+header p{margin:0 auto;max-width:34em;color:#e9d9c3}
+.contatos{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.contatos a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--ouro);border-radius:999px;text-decoration:none;color:var(--creme);font-weight:600}
+.contatos svg{width:18px;height:18px;fill:var(--ouro)}
+
+/* ===== MENU DE CATEGORIAS (fica grudado no topo) ===== */
+nav{position:sticky;top:0;z-index:5;background:var(--vinho);box-shadow:0 2px 10px #0004}
+nav .scroll{position:relative;display:flex;gap:4px;overflow-x:auto;padding:8px max(16px,4vw);scrollbar-width:none;max-width:1100px;margin:0 auto}
+nav a:first-child{margin-left:auto}nav a:last-child{margin-right:auto}
+nav a{flex:none;color:var(--creme);text-decoration:none;font-family:Cinzel,serif;font-weight:700;letter-spacing:.08em;padding:10px 14px;border-radius:8px}
+nav a.ativo{background:var(--ouro);color:var(--vinho-fundo)}
+
+/* ===== SEÇÕES ===== */
+main{padding:24px 0 8px}
+.grade{max-width:760px;margin:0 auto}
+.sub{font-family:Cinzel,serif;font-size:21px;color:var(--titulo);margin:22px 0 2px;letter-spacing:.04em}
+.nota{font-size:14px;color:var(--suave);margin:0 0 4px}
+.outros{font-size:15px;color:var(--suave);margin:12px 0 0;padding:12px 14px;border-radius:8px;background:var(--card)}
+.outros b{color:var(--ink)}
+section{padding:24px 0}
+section h2{font-size:clamp(30px,5vw,42px);color:var(--titulo);letter-spacing:.06em;display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.foto{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:10px;display:block;margin-bottom:10px}
+
+/* Cada item do cardápio */
+.item{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px dashed var(--linha)}
+.item .info{flex:1}
+.item h3{font-size:18px;letter-spacing:.03em}
+.item p{margin:2px 0 0;color:var(--suave);font-size:15px}
+.preco{font-weight:700;color:var(--titulo);white-space:nowrap;margin-top:4px}
+.qtd{flex:none;display:flex;align-items:center;gap:6px}
+.qtd button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--titulo);background:transparent;color:var(--titulo);font-size:22px;line-height:1;font-weight:600}
+.qtd button.mais{background:var(--titulo);color:var(--bg)}
+.qtd span{min-width:1.4em;white-space:nowrap;text-align:center;font-weight:700}
+.qtd:not(.tem) .menos,.qtd:not(.tem) span{display:none}
+
+/* Caixas especiais: adega e carnes */
+.destaque{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border-radius:12px;overflow:hidden;color:var(--creme);margin-top:8px}
+.destaque img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block}
+.destaque div{padding:28px}
+.destaque h2{color:var(--ouro)}
+.destaque p{margin:0;color:#eadcc6}
+.btn.grande{margin:0 28px 28px;min-height:58px;font-size:18px;box-shadow:0 6px 18px #0005}
+/* Adega: no computador a foto fica na lateral; no celular, entre o texto e o botão */
+.adega{padding:0;margin-top:24px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto}
+.adega div{align-self:end}
+.adega img.vinho{grid-column:2;grid-row:1/3;height:auto;min-height:380px;align-self:stretch}
+@media(max-width:640px){.adega{grid-template-columns:1fr;grid-template-rows:auto}.adega img.vinho{grid-column:auto;grid-row:auto;min-height:0;aspect-ratio:1}.adega .btn.grande{margin-top:22px}}
+.adega{background:var(--verde)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--ouro);color:var(--vinho-fundo);font-weight:700;text-decoration:none}
+
+/* ===== RODAPÉ ===== */
+footer{margin-top:24px}
+footer .fundo{background:var(--vinho-fundo);color:var(--creme);text-align:center;padding:28px 16px 110px}
+.compra footer .fundo{padding-bottom:180px}   /* espaço para a barra do pedido e o botão */
+footer p{margin:4px 0}
+
+/* ===== BARRA E PAINEL DO PEDIDO ===== */
+#barra{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--vinho-fundo);color:var(--creme);display:flex;align-items:center;gap:12px;padding:12px max(16px,4vw) calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px #0005;transform:translateY(110%);transition:transform .25s}
+#barra.on{transform:none}
+#barra .total{flex:1;font-weight:600}
+#barra .total b{color:var(--ouro);font-size:20px;display:block}
+#painel{position:fixed;inset:0;z-index:20;background:#0009;display:none;align-items:flex-end;justify-content:center}
+#painel.on{display:flex}
+#painel .caixa{background:var(--bg);color:var(--ink);width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:22px max(16px,4vw) 28px}
+#painel h2{color:var(--titulo);font-size:28px;margin-bottom:8px}
+#lista{list-style:none;padding:0;margin:0 0 12px}
+#lista li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--linha)}
+#painel .soma{display:flex;justify-content:space-between;font-weight:700;font-size:20px;color:var(--titulo);margin:8px 0 16px}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:1.5px solid var(--linha);background:var(--card);color:var(--ink)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.acoes .sec{background:transparent;color:var(--titulo);border:1.5px solid var(--titulo)}
+#fechar{float:right;background:transparent;border:0;color:var(--ink);font-size:28px;width:44px;height:44px}
+#zap{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:11;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 4px 14px #0006;transition:bottom .25s}
+#zap svg{width:32px;height:32px;fill:#fff}
+.compra #zap{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#barra,#zap{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="img/logo.jpg" alt="Logo Empório Castelo">
+  <div class="sub">CARDÁPIO</div>
+  <p>Pizzas artesanais, tortas, cortes nobres, sobremesas, chopp e adega.</p>
+  <div class="contatos">
+    <a href="https://wa.me/5515988140109" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-1.5-.5-3.4-1.7-4.6-3.2-.9-1-1.6-2.3-1.8-3.1-.3-1 .2-1.9.6-2.3.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.5.7c-.1.2-.3.3-.1.6.6 1 1.4 1.8 2.5 2.4.3.2.5.1.6 0l.8-.9c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3 0 .2 0 .8-.3 1.3Z"/></svg>
+      (15) 98814-0109</a>
+    <a href="https://instagram.com/emporiocastelo" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM16.5 2h-9A5.5 5.5 0 0 0 2 7.5v9A5.5 5.5 0 0 0 7.5 22h9a5.5 5.5 0 0 0 5.5-5.5v-9A5.5 5.5 0 0 0 16.5 2Zm3.8 14.5a3.8 3.8 0 0 1-3.8 3.8h-9a3.8 3.8 0 0 1-3.8-3.8v-9a3.8 3.8 0 0 1 3.8-3.8h9a3.8 3.8 0 0 1 3.8 3.8v9Z"/></svg>
+      @emporiocastelo</a>
+  </div>
+</header>
+
+<nav aria-label="Categorias"><div class="scroll" id="abas"></div></nav>
+
+<main class="wrap">
+  <!-- As seções de produtos são montadas pelo JavaScript lá embaixo, a partir da lista CARDAPIO -->
+  <div class="grade" id="secoes"></div>
+
+  <section class="destaque adega" id="adega">
+    <div>
+      <h2>ADEGA</h2>
+      <p>Rótulos selecionados para acompanhar sua pizza ou seu corte nobre. Consulte nossa carta de vinhos.</p>
+    </div>
+    <img class="vinho" src="img/vinho.jpg" alt="Garrafa de vinho tinto numa cesta, taça servida, uvas, queijos e presunto cru" loading="lazy">
+    <!-- Botão grande, ocupando a largura toda da caixa -->
+    <a class="btn grande" href="https://wa.me/5515988140109?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20a%20carta%20de%20vinhos." target="_blank" rel="noopener">Consultar carta de vinhos</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="ameias"></div>
+  <div class="fundo">
+    <p><b>Empório Castelo</b></p>
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Alameda%20Serra%20da%20Bocaina%2C%2052%2C%20Itu%20-%20SP" target="_blank" rel="noopener">Alameda Serra da Bocaina, 52 · Itu - SP</a></p>
+    <p>(15) 98814-0109 · @emporiocastelo</p>
+  </div>
+</footer>
+
+<!-- Botão flutuante do WhatsApp -->
+<a id="zap" href="https://wa.me/5515988140109?text=Ol%C3%A1!%20Vim%20pelo%20card%C3%A1pio%20digital." target="_blank" rel="noopener" aria-label="Falar com o Empório Castelo no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-1.5-.5-3.4-1.7-4.6-3.2-.9-1-1.6-2.3-1.8-3.1-.3-1 .2-1.9.6-2.3.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.5.7c-.1.2-.3.3-.1.6.6 1 1.4 1.8 2.5 2.4.3.2.5.1.6 0l.8-.9c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3 0 .2 0 .8-.3 1.3Z"/></svg></a>
+
+<!-- Barra que aparece quando o cliente escolhe algo -->
+<div id="barra" aria-live="polite">
+  <div class="total"><span id="qtdTotal">0 itens</span><b id="valorTotal">R$ 0,00</b></div>
+  <button class="btn" id="verPedido">Ver pedido</button>
+</div>
+
+<!-- Painel com o resumo do pedido -->
+<div id="painel" role="dialog" aria-modal="true" aria-labelledby="tPedido">
+  <div class="caixa">
+    <button id="fechar" aria-label="Fechar">×</button>
+    <h2 id="tPedido">Seu pedido</h2>
+    <ul id="lista"></ul>
+    <div class="soma"><span>Total</span><span id="somaPainel">R$ 0,00</span></div>
+    <label for="nome">Seu nome</label>
+    <input id="nome" autocomplete="name" placeholder="Como podemos te chamar?">
+    <label for="obs">Observações</label>
+    <textarea id="obs" rows="2" placeholder="Ex.: sem cebola, retirar às 20h"></textarea>
+    <div class="acoes">
+      <a class="btn" id="enviar" target="_blank" rel="noopener" href="#">Enviar pelo WhatsApp</a>
+      <button class="btn sec" id="copiar">Copiar pedido</button>
+      <button class="btn sec" id="limpar">Limpar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+/* =========================================================
+   CARDÁPIO: para mudar produtos ou preços, edite só esta lista.
+   Cada categoria tem: id, nome, foto (opcional) e grupos.
+   Cada grupo tem: titulo (opcional), nota (opcional), itens
+   e outros (opcional: cortes "sob consulta", sem preço).
+   Cada item tem: nome, desc (opcional) e preco (em reais).
+   Itens vendidos por quilo têm kg:true (preco = valor do kg).
+   ========================================================= */
+const CARDAPIO = [
+  { id:'pizzas', nome:'PIZZAS', prefixo:'Pizza ', foto:'img/pizza.jpg', alt:'Pizza margherita artesanal saindo do forno', grupos:[
+    { titulo:'Artesanais', nota:'Massa de longa fermentação.', itens:[
+      { nome:'Muçarela',            desc:'Molho de tomate, muçarela e orégano',          preco:39.9 },
+      { nome:'Calabresa',           desc:'Calabresa, cebola roxa e azeitonas',           preco:39.9 },
+      { nome:'Pepperoni',           desc:'Muçarela e pepperoni',                         preco:39.9 },
+      { nome:'Margherita',          desc:'Molho de tomate, muçarela e manjericão',       preco:39.9 },
+      { nome:'Salame',              desc:'Muçarela e salame italiano',                   preco:39.9 },
+      { nome:'Frango com catupiry', desc:'Frango desfiado e catupiry',                   preco:39.9 },
+    ]},
+  ]},
+  { id:'tortas', nome:'TORTAS', prefixo:'Torta ', grupos:[
+    { titulo:'Salgadas', nota:'Tortas inteiras.', itens:[
+      { nome:'Frango com requeijão', preco:120 },
+      { nome:'Palmito',              preco:120 },
+      { nome:'Camarão com catupiry', preco:150 },
+    ]},
+    { titulo:'Doces', nota:'Tortas inteiras.', itens:[
+      { nome:'Ninho com Nutella',      preco:130 },
+      { nome:'Cookies com brigadeiro', preco:130 },
+      { nome:'Limão',                  preco:130 },
+    ]},
+  ]},
+  { id:'carnes', nome:'CARNES', foto:'img/carnes.jpg', alt:'Bife de chorizo 481, inteiro e embalado a vácuo', grupos:[
+    { titulo:'Estância 92', marca:true, nota:'Preço por quilo. O valor final depende do peso da peça.', itens:[
+      { nome:'Maminha',                  kg:true, preco:85 },
+      { nome:'Bife de chorizo',          kg:true, preco:86 },
+      { nome:'Fraldinha (Fralda Red)',   kg:true, preco:130 },
+      { nome:'Bife ancho',               kg:true, preco:140 },
+      { nome:'Picanha tradicional',      kg:true, preco:155 },
+      { nome:'Picanha Angus',            kg:true, preco:170 },
+    ], outros:'Baby beef, filé mignon, cupim, bombom, chuck eye roll, peixinho e raquete.' },
+    { titulo:'481', marca:true, nota:'Preço por quilo.', itens:[
+      { nome:'Bife de chorizo',   kg:true, preco:194 },
+      { nome:'Bife ancho',        kg:true, preco:225 },
+      { nome:'Picanha',           kg:true, preco:239 },
+      { nome:'Denver steak',      kg:true, preco:300 },
+      { nome:'Picanha Wagyu A5',  kg:true, preco:2100 },
+    ], outros:'Flat iron, short rib, fralda red, assado de tira, tomahawk, porterhouse, skirt steak e ribeye center.' },
+  ]},
+  { id:'sobremesas', nome:'SOBREMESAS', grupos:[
+    { itens:[
+      { nome:'Brownie',        desc:'Embalagem com 8', preco:39.9 },
+      { nome:'Petit gâteau',   desc:'Embalagem com 8',         preco:49.9 },
+      { nome:'Sorvete · 5 L',  desc:'Pote para levar',              preco:89.9 },
+      { nome:'Sorvete · 10 L', desc:'Pote para levar',              preco:159.9 },
+    ]},
+  ]},
+  { id:'chopp', nome:'CHOPP', foto:'img/chopp.jpg', alt:'Caneca de chopp gelado com espuma cremosa', grupos:[
+    { titulo:'Pilsen', marca:true, nota:'Barris para festas e eventos.', itens:[
+      { nome:'Barril 30 L',  preco:350 },
+      { nome:'Barril 50 L',  preco:580 },
+      { nome:'Barril 100 L', preco:1100 },
+    ]},
+    { titulo:'IPA', marca:true, itens:[
+      { nome:'Barril 30 L',  preco:420 },
+      { nome:'Barril 50 L',  preco:650 },
+      { nome:'Barril 100 L', preco:1300 },
+    ]},
+  ]},
+];
+const WHATSAPP = '5515988140109';
+
+// Funções pequenas de ajuda
+const $ = id => document.getElementById(id);
+const reais = v => v.toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
+
+// Junta todos os itens num só lugar, cada um com um id (ex.: "carnes-1-2")
+const todos = {};
+CARDAPIO.forEach(c => c.grupos.forEach((g, gi) => g.itens.forEach((it, i) => {
+  it.id = `${c.id}-${gi}-${i}`;
+  it.rotulo = (c.prefixo || '') + it.nome + (g.marca ? ` (${g.titulo})` : '');  // nome usado no pedido
+  todos[it.id] = it;
+})));
+
+// Como o preço aparece no cardápio
+const precoTexto = it => reais(it.preco) + (it.kg ? '/kg' : '');
+const qtdTexto = (it, q) => it.kg ? `${q} kg` : `${q}x`;
+
+// O pedido: { "pizzas-0-1": 2, "chopp-1-0": 1, ... }
+let pedido = {};
+
+/* ---------- Monta a página a partir da lista ---------- */
+const extras = [{ id:'adega', nome:'ADEGA' }];
+$('abas').innerHTML = [...CARDAPIO, ...extras].map(c => `<a href="#${c.id}">${c.nome}</a>`).join('');
+
+const itemHTML = it => `
+      <div class="item">
+        <div class="info">
+          <h3>${it.nome}</h3>
+          ${it.desc ? `<p>${it.desc}</p>` : ''}
+          <div class="preco">${precoTexto(it)}</div>
+        </div>
+        <div class="qtd" data-id="${it.id}">
+          <button class="menos" aria-label="Tirar ${it.nome}">−</button>
+          <span>0</span>
+          <button class="mais" aria-label="Adicionar ${it.nome}">+</button>
+        </div>
+      </div>`;
+
+$('secoes').innerHTML = CARDAPIO.map(c => `
+  <section id="${c.id}">
+    <h2>${c.nome}</h2>
+    ${c.foto ? `<img class="foto" src="${c.foto}" alt="${c.alt}" loading="lazy">` : ''}
+    ${c.grupos.map(g => `
+      ${g.titulo ? `<div class="sub">${g.titulo}</div>` : ''}
+      ${g.nota ? `<p class="nota">${g.nota}</p>` : ''}
+      ${g.itens.map(itemHTML).join('')}
+      ${g.outros ? `<p class="outros"><b>Outros cortes, sob consulta:</b> ${g.outros}</p>` : ''}
+    `).join('')}
+  </section>`).join('');
+$('secoes').append($('adega'));   // a adega fecha o cardápio
+
+/* ---------- Atualiza números, barra e painel ---------- */
+function total() { return Object.entries(pedido).reduce((s, [id, q]) => s + q * todos[id].preco, 0); }
+function mensagem() {
+  const linhas = Object.entries(pedido).map(([id, q]) => {
+    const it = todos[id];
+    return `${qtdTexto(it, q)} ${it.rotulo} — ${reais(q * it.preco)}`;
+  });
+  const nome = $('nome').value.trim(), obs = $('obs').value.trim();
+  return ['Olá, Empório Castelo! Gostaria de fazer um pedido:', '', ...linhas, '',
+          'Total: ' + reais(total()),
+          nome ? 'Nome: ' + nome : null, obs ? 'Obs.: ' + obs : null].filter(l => l !== null).join('\n');
+}
+
+function atualizar() {
+  document.querySelectorAll('.qtd').forEach(el => {
+    const q = pedido[el.dataset.id] || 0;
+    el.querySelector('span').textContent = todos[el.dataset.id].kg ? q + ' kg' : q;
+    el.classList.toggle('tem', q > 0);
+  });
+  const n = Object.keys(pedido).length;
+  $('qtdTotal').textContent = n + (n === 1 ? ' item' : ' itens');
+  $('valorTotal').textContent = $('somaPainel').textContent = reais(total());
+  $('barra').classList.toggle('on', n > 0);
+  document.body.classList.toggle('compra', n > 0);   // sobe o botão do WhatsApp
+  $('lista').innerHTML = Object.entries(pedido).map(([id, q]) =>
+    `<li><span>${qtdTexto(todos[id], q)} ${todos[id].rotulo}</span><b>${reais(q * todos[id].preco)}</b></li>`).join('');
+  $('enviar').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem())}`;
+  if (!n) $('painel').classList.remove('on');
+}
+
+/* ---------- Cliques ---------- */
+$('secoes').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const id = b.parentElement.dataset.id;
+  pedido[id] = (pedido[id] || 0) + (b.classList.contains('mais') ? 1 : -1);
+  if (pedido[id] <= 0) delete pedido[id];
+  atualizar();
+});
+$('verPedido').onclick = () => $('painel').classList.add('on');
+$('fechar').onclick = () => $('painel').classList.remove('on');
+$('painel').onclick = e => { if (e.target.id === 'painel') $('painel').classList.remove('on'); };
+addEventListener('keydown', e => { if (e.key === 'Escape') $('painel').classList.remove('on'); });
+$('limpar').onclick = () => { pedido = {}; atualizar(); };
+$('nome').oninput = $('obs').oninput = atualizar;
+$('copiar').onclick = async () => {
+  try { await navigator.clipboard.writeText(mensagem()); $('copiar').textContent = 'Copiado!'; }
+  catch { $('copiar').textContent = 'Não deu para copiar'; }
+  setTimeout(() => $('copiar').textContent = 'Copiar pedido', 2000);
+};
+
+/* ---------- Destaca a categoria visível no menu ---------- */
+const abas = [...document.querySelectorAll('#abas a')];
+const trilho = $('abas');
+const vigia = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const atual = abas.find(a => a.hash === '#' + e.target.id);
+  if (!atual || atual.classList.contains('ativo')) return;
+  abas.forEach(a => a.classList.toggle('ativo', a === atual));
+  // Rola só o menu (de lado), nunca a página, para não travar a rolagem do cliente
+  const fora = atual.offsetLeft < trilho.scrollLeft || atual.offsetLeft + atual.offsetWidth > trilho.scrollLeft + trilho.clientWidth;
+  if (fora) trilho.scrollTo({ left: atual.offsetLeft - 16 });
+}), { rootMargin:'-40% 0px -55% 0px' });
+[...CARDAPIO, ...extras].forEach(c => vigia.observe($(c.id)));
+
+/* ---------- Guarda o pedido se a página recarregar ---------- */
+const hot = window.claude?.hot;
+hot?.snapshot(() => ({ pedido, nome:$('nome').value, obs:$('obs').value }));
+const iniciar = d => {
+  pedido = d?.pedido || {};
+  for (const k in pedido) if (!todos[k]) delete pedido[k];
+  $('nome').value = d?.nome || ''; $('obs').value = d?.obs || '';
+  atualizar();
+};
+hot?.ready ? hot.ready(iniciar) : iniciar(hot?.data ?? {});
+}
+</script>
+</body>
+</html>

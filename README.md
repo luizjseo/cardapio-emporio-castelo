@@ -14,5 +14,6 @@ Depois de salvar a mudança no GitHub, o site se atualiza sozinho em cerca de 1 
 
 ## Arquivos
 
-- `index.html`: a página inteira (visual, lista de produtos e pedido pelo WhatsApp)
+- `index.html`: o cardápio atual (versão 2, só com o que está disponível) e pedido pelo WhatsApp
+- `cardapio-completo.html`: a versão 1, com pizzas, carnes, chopp e adega, guardada para o futuro
 - `img/`: logo e fotos
