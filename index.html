@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cardápio Empório Castelo</title>
-<meta name="claude:search" content="Cardápio digital do Empório Castelo. Mostra tortas salgadas, croissants, salgados e pão de queijo. O cliente navega pelas categorias, adiciona itens a um pedido, vê o total e envia o pedido pelo WhatsApp. Visual vinho e creme com o logo do castelo e ameias decorativas, como o cardápio impresso da casa.">
-<meta name="description" content="Cardápio digital do Empório Castelo: tortas salgadas, croissants, salgados e pão de queijo. Faça seu pedido pelo WhatsApp.">
+<meta name="claude:search" content="Cardápio digital do Empório Castelo. Mostra tortas salgadas, croissants, salgados, pão de queijo e doces. O cliente navega pelas categorias, adiciona itens a um pedido, vê o total e envia o pedido pelo WhatsApp. Visual vinho e creme com o logo do castelo e ameias decorativas, como o cardápio impresso da casa.">
+<meta name="description" content="Cardápio digital do Empório Castelo: tortas salgadas, croissants, salgados, pão de queijo e doces. Faça seu pedido pelo WhatsApp.">
 <link rel="icon" href="img/logo.jpg">
 <link rel="apple-touch-icon" href="img/logo.jpg">
 <meta name="theme-color" content="#3e010c">
 <!-- Prévia do link quando compartilhado no WhatsApp, Instagram etc. -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cardápio · Empório Castelo">
-<meta property="og:description" content="Tortas salgadas, croissants, salgados e pão de queijo. Peça pelo WhatsApp.">
+<meta property="og:description" content="Tortas salgadas, croissants, salgados, pão de queijo e doces. Peça pelo WhatsApp.">
 <meta property="og:image" content="https://luizjseo.github.io/cardapio-emporio-castelo/img/logo.jpg">
 <meta property="og:url" content="https://luizjseo.github.io/cardapio-emporio-castelo/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,7 +136,7 @@ input,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-r
 <header>
   <img src="img/logo.jpg" alt="Logo Empório Castelo">
   <div class="sub">CARDÁPIO</div>
-  <p>Tortas salgadas, croissants, salgados e pão de queijo.</p>
+  <p>Tortas salgadas, croissants, salgados, pão de queijo e doces.</p>
   <div class="contatos">
     <a href="https://wa.me/5515988140109" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-1.5-.5-3.4-1.7-4.6-3.2-.9-1-1.6-2.3-1.8-3.1-.3-1 .2-1.9.6-2.3.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.5.7c-.1.2-.3.3-.1.6.6 1 1.4 1.8 2.5 2.4.3.2.5.1.6 0l.8-.9c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3 0 .2 0 .8-.3 1.3Z"/></svg>
@@ -218,8 +218,6 @@ const CARDAPIO = [
       { nome:'Peito de peru',        preco:42 },
       { nome:'Calabresa',            preco:42 },
       { nome:'Frango com requeijão', preco:42 },
-      { nome:'Chocolate',            preco:42 },
-      { nome:'Doce de leite',        preco:45 },
     ]},
   ]},
   { id:'salgados', nome:'SALGADOS', foto:'img/salgados.jpg', alt:'Coxinhas, bolinhos de bacalhau e bolinhas de queijo numa tábua, com molho e limão', grupos:[
@@ -231,13 +229,19 @@ const CARDAPIO = [
       { nome:'Mini bolinha de queijo',          desc:'Pacote de 1 kg',         preco:33 },
       { nome:'Mini bolinho de aipim com carne seca', desc:'Pacote de 1 kg',    preco:33 },
       { nome:'Almôndega Angus',                 desc:'Pacote de 500 g',        preco:21 },
-      { nome:'Mini churros de doce de leite',   desc:'Pacote de 1 kg',         preco:33 },
     ]},
   ]},
   { id:'paodequeijo', nome:'PÃO DE QUEIJO', prefixo:'Pão de queijo ', foto:'img/paodequeijo.jpg', alt:'Cesta de pães de queijo e um pão de queijo aberto com queijo puxando', grupos:[
     { itens:[
       { nome:'Tradicional',                desc:'Pacote de 1 kg', preco:21 },
-      { nome:'Recheado com doce de leite', desc:'Pacote de 1 kg', preco:32 },
+    ]},
+  ]},
+  { id:'doces', nome:'DOCES', grupos:[
+    { itens:[
+      { nome:'Croissant de chocolate',                 desc:'Pacote com 10 unidades', preco:42 },
+      { nome:'Croissant de doce de leite',             desc:'Pacote com 10 unidades', preco:45 },
+      { nome:'Mini churros de doce de leite',          desc:'Pacote de 1 kg',         preco:33 },
+      { nome:'Pão de queijo recheado com doce de leite', desc:'Pacote de 1 kg',       preco:32 },
     ]},
   ]},
 ];
