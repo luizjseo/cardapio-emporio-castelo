@@ -125,6 +125,17 @@ footer p{margin:4px 0}
 #lista li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--linha)}
 #painel .soma{display:flex;justify-content:space-between;font-weight:700;font-size:20px;color:var(--titulo);margin:8px 0 16px}
 label{display:block;font-weight:600;margin:10px 0 4px}
+.pag{border:0;padding:0;margin:14px 0 4px}
+.pag legend{font-weight:600;padding:0;margin-bottom:6px}
+.pag .opcoes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pag label{margin:0;font-weight:600}
+.pag input{position:absolute;opacity:0;width:1px;height:1px}
+.pag span{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;border:1.5px solid var(--linha);background:var(--card);cursor:pointer;text-align:center}
+.pag input:checked + span{border-color:var(--titulo);background:var(--titulo);color:var(--bg)}
+.pag input:focus-visible + span{outline:2px solid var(--ouro);outline-offset:2px}
+.pag .aviso{display:none;color:#c0392b;font-size:14px;font-weight:600;margin:6px 0 0}
+.pag.falta .aviso{display:block}
+.pag.falta span{border-color:#c0392b}
 input,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:1.5px solid var(--linha);background:var(--card);color:var(--ink)}
 .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .acoes .sec{background:transparent;color:var(--titulo);border:1.5px solid var(--titulo)}
@@ -184,6 +195,15 @@ input,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-r
     <h2 id="tPedido">Seu pedido</h2>
     <ul id="lista"></ul>
     <div class="soma"><span>Total</span><span id="somaPainel">R$ 0,00</span></div>
+    <fieldset class="pag" id="pag">
+      <legend>Forma de pagamento</legend>
+      <div class="opcoes">
+        <label><input type="radio" name="pagamento" value="Pix"><span>Pix</span></label>
+        <label><input type="radio" name="pagamento" value="Débito"><span>Débito</span></label>
+        <label><input type="radio" name="pagamento" value="Crédito"><span>Crédito</span></label>
+      </div>
+      <p class="aviso" id="avisoPag">Escolha a forma de pagamento.</p>
+    </fieldset>
     <label for="nome">Seu nome</label>
     <input id="nome" autocomplete="name" placeholder="Como podemos te chamar?">
     <label for="obs">Observações</label>
@@ -312,9 +332,10 @@ function mensagem() {
     const it = todos[id];
     return `${qtdTexto(it, q)} ${it.rotulo} — ${reais(q * it.preco)}`;
   });
-  const nome = $('nome').value.trim(), obs = $('obs').value.trim();
+  const nome = $('nome').value.trim(), obs = $('obs').value.trim(), pag = pagamento();
   return ['Olá, Empório Castelo! Gostaria de fazer um pedido:', '', ...linhas, '',
           'Total: ' + reais(total()),
+          pag ? 'Pagamento: ' + pag : null,
           nome ? 'Nome: ' + nome : null, obs ? 'Obs.: ' + obs : null].filter(l => l !== null).join('\n');
 }
 
@@ -349,7 +370,18 @@ $('painel').onclick = e => { if (e.target.id === 'painel') $('painel').classList
 addEventListener('keydown', e => { if (e.key === 'Escape') $('painel').classList.remove('on'); });
 $('limpar').onclick = () => { pedido = {}; atualizar(); };
 $('nome').oninput = $('obs').oninput = atualizar;
+
+/* ---------- Forma de pagamento (obrigatória para enviar) ---------- */
+function pagamento() { return document.querySelector('input[name="pagamento"]:checked')?.value || ''; }
+$('pag').onchange = () => { $('pag').classList.remove('falta'); atualizar(); };
+$('enviar').addEventListener('click', e => {
+  if (pagamento()) return;
+  e.preventDefault();
+  $('pag').classList.add('falta');
+  $('pag').scrollIntoView({ block:'center', behavior:'smooth' });
+});
 $('copiar').onclick = async () => {
+  if (!pagamento()) { $('pag').classList.add('falta'); $('pag').scrollIntoView({ block:'center', behavior:'smooth' }); return; }
   try { await navigator.clipboard.writeText(mensagem()); $('copiar').textContent = 'Copiado!'; }
   catch { $('copiar').textContent = 'Não deu para copiar'; }
   setTimeout(() => $('copiar').textContent = 'Copiar pedido', 2000);
@@ -371,11 +403,12 @@ const vigia = new IntersectionObserver(es => es.forEach(e => {
 
 /* ---------- Guarda o pedido se a página recarregar ---------- */
 const hot = window.claude?.hot;
-hot?.snapshot(() => ({ pedido, nome:$('nome').value, obs:$('obs').value }));
+hot?.snapshot(() => ({ pedido, nome:$('nome').value, obs:$('obs').value, pag:pagamento() }));
 const iniciar = d => {
   pedido = d?.pedido || {};
   for (const k in pedido) if (!todos[k]) delete pedido[k];
   $('nome').value = d?.nome || ''; $('obs').value = d?.obs || '';
+  document.querySelectorAll('input[name="pagamento"]').forEach(r => r.checked = r.value === d?.pag);
   atualizar();
 };
 hot?.ready ? hot.ready(iniciar) : iniciar(hot?.data ?? {});
