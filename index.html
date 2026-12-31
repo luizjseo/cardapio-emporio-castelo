@@ -223,7 +223,7 @@ input,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-r
    Cada categoria tem: id, nome, foto (opcional), fornecedor (opcional) e grupos.
    Cada grupo tem: titulo (opcional), nota (opcional), itens
    e outros (opcional: cortes "sob consulta", sem preço).
-   Cada item tem: nome, desc (opcional) e preco (em reais).
+   Cada item tem: nome, desc (opcional), preco (em reais) e fora:true (opcional, esconde o item).
    Itens vendidos por quilo têm kg:true (preco = valor do kg).
    ========================================================= */
 const CARDAPIO = [
@@ -234,12 +234,12 @@ const CARDAPIO = [
       { nome:'Calabresa',            preco:103 },
     ]},
     { titulo:'Doces', itens:[
-      { nome:'Holandesa', desc:'Torta inteira', preco:134, codigo:'torta-holandesa' },
+      { nome:'Holandesa', desc:'Torta inteira', preco:134, codigo:'torta-holandesa', fora:true },
     ]},
   ]},
   { id:'croissants', nome:'CROISSANTS', prefixo:'Croissant ', fornecedor:{ texto:'Produtos', nome:'Croissant & Cia' }, foto:'img/croissant.jpg', alt:'Croissants dourados numa tábua de madeira, um partido ao meio com presunto e queijo', grupos:[
     { nota:'Pacote com 10 unidades.', itens:[
-      { nome:'Presunto e queijo',    preco:43 },
+      { nome:'Presunto e queijo',    preco:43, fora:true },
       { nome:'Quatro queijos',       preco:43 },
       { nome:'Peito de peru',        preco:43 },
       { nome:'Calabresa',            preco:43 },
@@ -264,7 +264,7 @@ const CARDAPIO = [
   ]},
   { id:'doces', nome:'DOCES', fornecedor:{ texto:'Produtos', nome:'Croissant & Cia' }, foto:'img/doces.jpg', alt:'Mini churros com doce de leite, croissants recheados de chocolate e doce de leite e pães de queijo recheados', grupos:[
     { itens:[
-      { nome:'Torta holandesa', desc:'Torta inteira · do Empório das Tortas', preco:134, codigo:'torta-holandesa' },
+      { nome:'Torta holandesa', desc:'Torta inteira · do Empório das Tortas', preco:134, codigo:'torta-holandesa', fora:true },
       { nome:'Croissant de chocolate',                 desc:'Pacote com 10 unidades', preco:43 },
       { nome:'Croissant de doce de leite',             desc:'Pacote com 10 unidades', preco:46 },
       { nome:'Mini churros de doce de leite',          desc:'Pacote de 1 kg',         preco:34 },
@@ -280,6 +280,11 @@ const reais = v => v.toLocaleString('pt-BR', { style:'currency', currency:'BRL' 
 
 // Junta todos os itens num só lugar, cada um com um id (ex.: "carnes-1-2")
 const todos = {};
+// "fora:true" tira o item do cardápio sem apagar (ex.: sem estoque). Para voltar, apague o "fora:true".
+CARDAPIO.forEach(c => {
+  c.grupos.forEach(g => g.itens = g.itens.filter(it => !it.fora));
+  c.grupos = c.grupos.filter(g => g.itens.length);
+});
 CARDAPIO.forEach(c => c.grupos.forEach((g, gi) => g.itens.forEach((it, i) => {
   // "codigo" junta o mesmo produto que aparece em duas categorias (ex.: torta holandesa)
   it.id = it.codigo || `${c.id}-${gi}-${i}`;
