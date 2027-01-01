@@ -238,12 +238,15 @@ const CARDAPIO = [
     ]},
   ]},
   { id:'croissants', nome:'CROISSANTS', prefixo:'Croissant ', fornecedor:{ texto:'Produtos', nome:'Croissant & Cia' }, foto:'img/croissant.jpg', alt:'Croissants dourados numa tábua de madeira, um partido ao meio com presunto e queijo', grupos:[
-    { nota:'Pacote com 10 unidades.', itens:[
+    { titulo:'Salgados', nota:'Pacote com 10 unidades.', itens:[
       { nome:'Frango com requeijão', preco:43 },
       { nome:'Peito de peru',        preco:43 },
       { nome:'Calabresa',            preco:43, fora:true },
       { nome:'Quatro queijos',       preco:43 },
       { nome:'Presunto e queijo',    preco:43, fora:true },
+    ]},
+    { titulo:'Doces', nota:'Pacote com 10 unidades.', itens:[
+      { nome:'Chocolate',            preco:43, codigo:'croissant-chocolate' },
     ]},
   ]},
   { id:'salgados', nome:'SALGADOS', fornecedor:{ texto:'Produtos', nome:'Croissant & Cia' }, foto:'img/salgados.jpg', alt:'Coxinhas, bolinhos de bacalhau e bolinhas de queijo numa tábua, com molho e limão', grupos:[
@@ -265,8 +268,8 @@ const CARDAPIO = [
   { id:'doces', nome:'DOCES', fornecedor:{ texto:'Produtos', nome:'Croissant & Cia' }, foto:'img/doces.jpg', alt:'Mini churros com doce de leite, croissants recheados de chocolate e doce de leite e pães de queijo recheados', grupos:[
     { itens:[
       { nome:'Torta holandesa', desc:'Torta inteira · do Empório das Tortas', preco:134, codigo:'torta-holandesa', fora:true },
-      { nome:'Croissant de chocolate',                 desc:'Pacote com 10 unidades', preco:43 },
-      { nome:'Croissant de doce de leite',             desc:'Pacote com 10 unidades', preco:46 },
+      { nome:'Croissant de chocolate',                 desc:'Pacote com 10 unidades', preco:43, codigo:'croissant-chocolate' },
+      { nome:'Croissant de doce de leite',             desc:'Pacote com 10 unidades', preco:46, fora:true },
       { nome:'Mini churros de doce de leite',          desc:'Pacote de 1 kg',         preco:34 },
       { nome:'Pão de queijo recheado com doce de leite', desc:'Pacote de 1 kg',       preco:33 },
     ]},
